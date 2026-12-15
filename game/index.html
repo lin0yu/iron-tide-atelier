@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>铁潮工坊 · 可玩原型</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage" data-mode="title">
+    <div class="fx-freeze" id="fxFreeze"></div>
+    <div class="fx-overdrive" id="fxOverdrive"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round">
+            <circle cx="24" cy="24" r="10.5"/><circle cx="24" cy="24" r="3.2" fill="currentColor" stroke="none"/>
+            <path d="M24 5.5v6M24 36.5v6M5.5 24h6M36.5 24h6M10.9 10.9l4.3 4.3M32.8 32.8l4.3 4.3M37.1 10.9l-4.3 4.3M15.2 32.8l-4.3 4.3"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>铁潮工坊</h1>
+          <small>IRON TIDE ATELIER</small>
+        </div>
+      </div>
+      <div class="top-info">
+        <span id="nightLabel">可玩原型</span>
+        <span class="phase-pill" id="phaseLabel">选择一夜</span>
+      </div>
+      <div class="top-actions">
+        <span class="buff-label" id="buffLabel"></span>
+        <button class="mini-btn" id="btnSpeed" type="button" title="切换战斗速度">×1</button>
+        <button class="mini-btn" id="btnHelp" type="button" title="玩法说明">?</button>
+        <button class="mini-btn" id="btnPause" type="button" title="暂停">Ⅱ</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="workshop" aria-label="机架工坊">
+        <div class="ws-head">
+          <div class="ws-title">
+            <span class="eyebrow">RIG WORKBENCH</span>
+            <h2>机架工坊</h2>
+          </div>
+          <span class="lock-pill" id="lockPill">铸装中</span>
+        </div>
+        <div class="hintbar" id="hintbar"></div>
+        <div class="tracks" id="tracks"></div>
+        <div class="ws-foot">
+          <div class="load-box">
+            <span>负载</span>
+            <div class="load-bar"><i id="loadBar"></i></div>
+            <b id="loadText">0 / 8</b>
+          </div>
+          <div class="foot-actions">
+            <button class="btn primary" id="btnTray" type="button">零件匣</button>
+            <button class="btn" id="btnRecommend" type="button">推荐</button>
+            <button class="btn" id="btnClear" type="button">清空</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="battlefield" aria-label="长夜战场">
+        <div class="battle-bg" id="battleBg"></div>
+        <div class="field-shade"></div>
+        <div class="field-inner">
+          <div class="field-head">
+            <div class="field-title">
+              <span class="eyebrow">THE LONG NIGHT</span>
+              <h2 id="fieldTitle">长夜</h2>
+            </div>
+            <div class="field-meta">
+              <span id="fieldPhase">潮段 1 / 4</span>
+              <span class="rule-chip" id="fieldRule"></span>
+            </div>
+            <button class="mini-btn" id="btnIntel" type="button">敌情</button>
+          </div>
+
+          <div class="field-body" id="fieldBody"></div>
+
+          <div class="gate">
+            <div class="gate-hp">
+              <div class="gate-top">
+                <strong>闸门</strong>
+                <span id="gateText">1000 / 1000</span>
+              </div>
+              <div class="gate-bar">
+                <i id="gateFill"></i>
+                <i id="gateShieldFill" class="shield"></i>
+              </div>
+              <span class="gate-shield" id="gateShieldText"></span>
+            </div>
+            <div class="gate-cmd">
+              <button class="cmd" id="btnFreeze" type="button">
+                <span class="cmd-icon">冻</span>
+                <span class="cmd-text"><b>急冻</b><small>全场冻结</small></span>
+                <em id="freezeCount">×2</em>
+              </button>
+              <button class="cmd" id="btnOverdrive" type="button">
+                <span class="cmd-icon">频</span>
+                <span class="cmd-text"><b>超频</b><small>6 秒爆发</small></span>
+                <em id="overdriveCount">×1</em>
+              </button>
+            </div>
+            <button class="big-btn" id="btnStart" type="button">开闸迎潮</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="phase-banner" id="phaseBanner" hidden></div>
+    <div class="toast" id="toast"></div>
+    <div class="modal" id="modal" hidden>
+      <div class="modal-card" id="modalCard"></div>
+    </div>
+    <div class="overlay" id="screen" hidden>
+      <div class="overlay-inner" id="screenInner"></div>
+    </div>
+  </div>
+  <div class="rotate-hint" id="rotateHint" hidden>
+    <div class="rotate-icon">↻</div>
+    <strong>请横屏游玩</strong>
+    <span>《铁潮工坊》需要左右分屏</span>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
