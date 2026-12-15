@@ -5,7 +5,7 @@
 
 ## 立即开始
 
-- **在线试玩**：<https://lin0yu.github.io/iron-tide-atelier/>（部署后生效）
+- **在线试玩**：<https://lin0yu.github.io/iron-tide-atelier/>
 - **本地试玩**：双击 [`index.html`](index.html)
 - 不需要安装、不需要服务器、不联网。手机请横屏；竖屏会自动提示旋转。
 - 结算和进度（每夜最佳星级）保存在浏览器本地 `localStorage`。
